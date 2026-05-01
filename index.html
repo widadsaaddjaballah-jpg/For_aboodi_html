@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قصة حب عبد الله ووداد ❤️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&family=Amiri:ital@1&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Tajawal', sans-serif; overflow: hidden; margin: 0; }
+        .pink-gradient { background: linear-gradient(180deg, #fff5f7 0%, #fce4ec 100%); }
+        .floating-heart {
+            position: absolute;
+            color: #ff80ab;
+            animation: float Up 5s infinite ease-in;
+            z-index: 0;
+            opacity: 0.6;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.6; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+        .page-enter { animation: fadeIn 0.8s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .story-text { font-family: 'Amiri', serif; line-height: 1.8; color: #880e4f; }
+        .btn-next { background: #f06292; color: white; padding: 12px 30px; border-radius: 50px; box-shadow: 0 4px 15px rgba(240, 98, 146, 0.4); }
+    </style>
+</head>
+<body class="pink-gradient h-screen w-full flex items-center justify-center relative">
+
+    <!-- خلفية القلوب المتحركة -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden" id="hearts-bg"></div>
+
+    <main x-data="storyApp()" class="z-10 text-center p-6 w-full max-w-lg h-full flex flex-col justify-center">
+        
+        <!-- صفحة 1: البداية -->
+        <template x-if="page === 1">
+            <div class="page-enter">
+                <h1 class="text-3xl font-bold text-pink-800 mb-10">هل أنت مستعد للذهاب في نزهة؟</h1>
+                <div class="flex flex-col gap-6 items-center">
+                    <button @click="nextPage()" class="btn-next text-xl font-bold hover:scale-105 transition">Yes ❤️</button>
+                    <button @mouseover="moveButton($event)" @touchstart="moveButton($event)" class="bg-gray-200 text-gray-500 px-8 py-2 rounded-full text-lg transition-all duration-200">No</button>
+                </div>
+            </div>
+        </template>
+
+        <!-- صفحة 2: السؤال الشخصي -->
+        <template x-if="page === 2">
+            <div class="page-enter">
+                <h1 class="text-4xl font-bold text-pink-800 mb-10">هل تحب وداد؟</h1>
+                <div class="flex flex-col gap-4 items-center">
+                    <button @click="nextPage()" class="btn-next text-2xl px-12 animate-bounce">Yes 😊</button>
+                </div>
+            </div>
+        </template>
+
+        <!-- صفحة 3: مقدمة القصة -->
+        <template x-if="page === 3">
+            <div class="page-enter">
+                <span class="text-5xl">📖</span>
+                <p class="story-text text-2xl mt-6">تعالو ليوم بحكيلكم قصة حلوة عن أمير حلو اسمو عبد الله كيف حب الأميرة الحلوة وداد و التقو</p>
+                <button @click="nextPage()" class="btn-next mt-8">التالي</button>
+            </div>
+        </template>
+
+        <!-- صفحة 4: اللقاء الأول -->
+        <template x-if="page === 4">
+            <div class="page-enter">
+                <span class="text-5xl">🌼</span>
+                <p class="story-text text-xl mt-6 italic">في يوم كان كثير حلو مشمس العصافير و الورود الحمراء و الوردية مثل خدودها لوداد كان الأمير عبد الله يتجول بحصانو الأبيض و وداد واقفة بين الورود بالبساتين فجأة لمحها بوسط البستان</p>
+                <button @click="nextPage()" class="btn-next mt-8">التالي</button>
+            </div>
+        </template>
+
+        <!-- صفحة 5: وصف الجمال -->
+        <template x-if="page === 5">
+            <div class="page-enter">
+                <span class="text-5xl">🌹</span>
+                <p class="story-text text-xl mt-6">كانت بشعرها الطويل و خدودها الحمر مثل الجوري و فستانها الازرق و نسمة الهواء يلي تلاعب خصل شعراتها الأمير عبد الله سرح بجمالها و حبها من أول نظرة و قال هي أميرتي بتكون و بتزوجها</p>
+                <button @click="nextPage()" class="btn-next mt-8">التالي</button>
+            </div>
+        </template>
+
+        <!-- صفحة 6: الهروب الخجول -->
+        <template x-if="page === 6">
+            <div class="page-enter">
+                <span class="text-5xl">💕</span>
+                <p class="story-text text-xl mt-6">بعدين انتبهتلو الأميرة وداد و خجلت من نظراتو و راحت هربت ركض لبيتهم و هو ظل يبتسم و سرحان فيها ويفكر كيف يوصل لقلبها...</p>
+                <button @click="nextPage()" class="btn-next mt-8">التالي</button>
+            </div>
+        </template>
+
+        <!-- صفحة 7: الحفلة -->
+        <template x-if="page === 7">
+            <div class="page-enter">
+                <span class="text-5xl">🎉</span>
+                <p class="story-text text-xl mt-6">راحو للحفلة و بلحظة ساحرة التقت عيونهم وسط الموسيقى والأنوار، وكأن العالم توقف عندهم هم بس..</p>
+                <button @click="nextPage()" class="btn-next mt-8">التالي</button>
+            </div>
+        </template>
+
+        <!-- صفحة 8: الخطوبة -->
+        <template x-if="page === 8">
+            <div class="page-enter">
+                <span class="text-5xl">💍</span>
+                <p class="story-text text-xl mt-6">بعدها قرر عبد الله يخطبها ويخليها شريكة حياته للأبد، وصارت الفرحة ما تسع الدنيا..</p>
+                <button @click="nextPage()" class="btn-next mt-8">التالي</button>
+            </div>
+        </template>
+
+        <!-- صفحة 9: الزواج والتوأم -->
+        <template x-if="page === 9">
+            <div class="page-enter">
+                <span class="text-5xl">👶👶</span>
+                <p class="story-text text-xl mt-6">بعد فترة تزوجو و عاشو حبهم، ورزقهم الله بتوأم حلوين زادوا حياتهم سعادة ونور..</p>
+                <button @click="nextPage()" class="btn-next mt-8">التالي</button>
+            </div>
+        </template>
+
+        <!-- صفحة 10: الرسالة النهائية -->
+        <template x-if="page === 10">
+            <div class="page-enter overflow-y-auto max-h-[80vh] px-4">
+                <div class="text-4xl mb-4 animate-pulse">💖💕</div>
+                <h2 class="text-2xl font-bold text-pink-800 mb-4">إلى حبيبي عبد الله</h2>
+                <p class="story-text text-lg leading-relaxed text-right">
+                    إلى حبيبي إلى عزي و عزوتي.. أنت السند وأنت الأمان. أحبك حب لا يوصف، يا أغلى ما أملك في هذه الدنيا. وجودك بجانبي هو الجنة، وضحكتك هي الموسيقى التي تعيد لقلبي الحياة. دمت لي شيئاً جميلاً لا ينتهي.. أحبك بكل ما فيني. ❤️
+                </p>
+                <div class="mt-8 flex justify-center">
+                    <span class="text-6xl animate-bounce">👨‍❤️‍👨</span>
+                </div>
+                <button @click="page = 1" class="text-pink-400 underline mt-10 block w-full text-center">أعد قراءة قصتنا 🌸</button>
+            </div>
+        </template>
+
+    </main>
+
+    <script>
+        function storyApp() {
+            return {
+                page: 1,
+                nextPage() {
+                    this.page++;
+                },
+                moveButton(e) {
+                    const btn = e.target;
+                    const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+                    const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+                    btn.style.position = 'fixed';
+                    btn.style.left = x + 'px';
+                    btn.style.top = y + 'px';
+                }
+            }
+        }
+
+        // إنشاء القلوب المتطايرة في الخلفية
+        const bg = document.getElementById('hearts-bg');
+        const heartIcons = ['❤️', '💖', '💕', '🌸', '✨'];
+        for (let i = 0; i < 25; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            heart.innerHTML = heartIcons[Math.floor(Math.random() * heartIcons.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
+            bg.appendChild(heart);
+        }
+    </script>
+</body>
+</html>
